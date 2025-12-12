@@ -1,4 +1,4 @@
-# 🧠 Remote Windows Agent
+# 🧠 LLM Remote Windows Agent
 
 An AI-powered command-line tool that translates natural language instructions into Windows CMD commands and executes them remotely via SSH.
 
@@ -195,10 +195,10 @@ All activity logged to `agent_commands.log`:
 🏗️ Architecture
 Technology Stack
 
---**LangChain Framework**: Orchestrates LLM interactions and prompt management
---**Mistral AI (mistral-large-latest)**: Large language model for command generation
---**Paramiko**: SSH protocol implementation for remote execution
---**Python-dotenv**: Secure environment variable management
+-**LangChain Framework**: Orchestrates LLM interactions and prompt management
+-**Mistral AI (mistral-large-latest)**: Large language model for command generation
+-**Paramiko**: SSH protocol implementation for remote execution
+-**Python-dotenv**: Secure environment variable management
 
 🐛 Troubleshooting
 "SSH Error: Authentication failed"
