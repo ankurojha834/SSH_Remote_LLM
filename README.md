@@ -195,37 +195,37 @@ All activity logged to `agent_commands.log`:
 🏗️ Architecture
 Technology Stack
 
-LangChain Framework: Orchestrates LLM interactions and prompt management
-Mistral AI (mistral-large-latest): Large language model for command generation
-Paramiko: SSH protocol implementation for remote execution
-Python-dotenv: Secure environment variable management
+--**LangChain Framework**: Orchestrates LLM interactions and prompt management
+--**Mistral AI (mistral-large-latest)**: Large language model for command generation
+--**Paramiko**: SSH protocol implementation for remote execution
+--**Python-dotenv**: Secure environment variable management
 
 🐛 Troubleshooting
 "SSH Error: Authentication failed"
 
-Verify SSH_USER and SSH_PASSWORD are correct
-Check SSH service is running on target: Get-Service sshd
-Try password authentication first, then switch to key-based
+-Verify SSH_USER and SSH_PASSWORD are correct
+-Check SSH service is running on target: Get-Service sshd
+-Try password authentication first, then switch to key-based
 
 "Command failed (exit code 1)"
 
-LLM might have generated incorrect syntax
-Try rephrasing your request
-Check the generated command manually
+-LLM might have generated incorrect syntax
+-Try rephrasing your request
+-Check the generated command manually
 
 "LLM Error: ..."
 
-Verify API_KEY is correct in .env
-Check internet connection
-Verify Mistral AI API is accessible
+-Verify API_KEY is correct in .env
+-Check internet connection
+-Verify Mistral AI API is accessible
 
 Commands timing out
 
-Increase timeout: run_ssh(cmd, timeout=60)
-Check network latency
-Command might be waiting for input
+-Increase timeout: run_ssh(cmd, timeout=60)
+-Check network latency
+-Command might be waiting for input
 
 Backticks in commands
 
-Should be automatically stripped
-If persisting, file a bug report
+-Should be automatically stripped
+-If persisting, file a bug report
