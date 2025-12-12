@@ -200,72 +200,32 @@ Mistral AI (mistral-large-latest): Large language model for command generation
 Paramiko: SSH protocol implementation for remote execution
 Python-dotenv: Secure environment variable management
 
-How It Works
-┌─────────────────┐
-│  User Input     │ "check internet connection"
-│  (Natural Lang) │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│   LangChain     │ Prompt Engineering
-│  + Mistral AI   │ ────────────────────┐
-└────────┬────────┘                     │
-         │                               │
-         ▼                               │
-┌─────────────────┐                     │
-│ Generated CMD   │ ping 8.8.8.8 -n 1   │ LLM generates
-└────────┬────────┘                     │ Windows CMD command
-         │                               │
-         ▼                               │
-┌─────────────────┐                     │
-│ Safety Checks   │ ✓ Whitelist Check   │
-│                 │ ✓ Blacklist Filter  │
-│                 │ ✓ Pattern Analysis  │
-└────────┬────────┘                     │
-         │                               │
-         ▼                               │
-┌─────────────────┐                     │
-│ User Confirms   │ Execute? (y/n)      │
-└────────┬────────┘                     │
-         │                               │
-         ▼                               │
-┌─────────────────┐                     │
-│  SSH (Paramiko) │ ─────────────────── ┘
-│  Remote Execute │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│   Command Log   │ agent_commands.log
-│  + User Output  │ ✅ SUCCESS: [result]
-└─────────────────┘
-LangChain Integration
-The tool leverages LangChain's capabilities for:
+🐛 Troubleshooting
+"SSH Error: Authentication failed"
 
-Model Abstraction: Easy switching between LLM providers
+Verify SSH_USER and SSH_PASSWORD are correct
+Check SSH service is running on target: Get-Service sshd
+Try password authentication first, then switch to key-based
 
-pythonllm = ChatMistralAI(
-    api_key=API_KEY,
-    model="mistral-large-latest",
-    temperature=0,  # Deterministic output
-)
+"Command failed (exit code 1)"
 
-Prompt Management: Structured prompts with examples
+LLM might have generated incorrect syntax
+Try rephrasing your request
+Check the generated command manually
 
-pythonprompt = f"""Convert the following user request into a Windows CMD command.
-Requirements:
-- Output ONLY the raw command
-- Use standard Windows CMD syntax
-...
-User request: {user_input}"""
+"LLM Error: ..."
 
-response = llm.invoke(prompt)
+Verify API_KEY is correct in .env
+Check internet connection
+Verify Mistral AI API is accessible
 
-Response Processing: Clean extraction of generated commands
+Commands timing out
 
-pythoncmd = response.content.strip()
-# Post-processing to remove markdown, backticks, etc.
-Why LangChain?
-FeatureBenefitAbstractionSwap Mistral for OpenAI/Claude with minimal code changesPrompt TemplatesReusable, maintainable prompt patternsStreamingCan add streaming responses for long outputsMemoryCan add conversation history (future enhancement)ToolsExtensible for function calling (future enhancement)
+Increase timeout: run_ssh(cmd, timeout=60)
+Check network latency
+Command might be waiting for input
 
+Backticks in commands
+
+Should be automatically stripped
+If persisting, file a bug report
